@@ -28,6 +28,6 @@ There is one global variable bound on the tick call:
 * `ticks` The number of ticks the player has existed.
 
 There are several special global variables:
-* `util` The utility object.
-* `screen` The window context object.
-* `gui` The renderer context object.
+* `util` The utility object. (see [IScriptUtil](https://github.com/SybylineNetwork/Anduril/blob/master/src/main/java/sybyline/anduril/scripting/api/common/IScriptUtil.java))
+* `screen` The window context object. (see [IScriptWindow](https://github.com/SybylineNetwork/Anduril/blob/master/src/main/java/sybyline/anduril/scripting/api/client/IScriptWindow.java))
+* `gui` The renderer context object. (see [IScriptUtil](https://github.com/SybylineNetwork/Anduril/blob/master/src/main/java/sybyline/anduril/scripting/api/client/IScriptGui.java))
