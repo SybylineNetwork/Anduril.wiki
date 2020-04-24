@@ -31,6 +31,7 @@ There are several special global variables:
 * `util` The utility object. (see [IScriptUtil](https://github.com/SybylineNetwork/Anduril/blob/master/src/main/java/sybyline/anduril/scripting/api/common/IScriptUtil.java))
 * `screen` The window context object. (see [IScriptWindow](https://github.com/SybylineNetwork/Anduril/blob/master/src/main/java/sybyline/anduril/scripting/api/client/IScriptWindow.java))
 * `gui` The renderer context object. (see [IScriptUtil](https://github.com/SybylineNetwork/Anduril/blob/master/src/main/java/sybyline/anduril/scripting/api/client/IScriptGui.java))
+* `data` The data object that the gui was initialized with or updated with.
 
 Here's an example script that shows how things should look. There are allusions to some upcoming features, as the developer was too lazy to remove them.
 
