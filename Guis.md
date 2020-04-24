@@ -46,112 +46,112 @@ item = util.new_item("minecraft:stick", 1);
 name = "Vinyarion";
 head = util.new_item("minecraft:player_head{SkullOwner:Vinyarion}");
 tick = function() {
-	head = util.new_item(util.format("minecraft:player_head{SkullOwner:%s}", name));
+  head = util.new_item(util.format("minecraft:player_head{SkullOwner:%s}", name));
 };
 init = function() {
-	var ww = 200;
-	var hh = 160;
-	screen.pos(screen.ww_h() - ww / 2, screen.wh_h() - hh / 2);
-	screen.size(ww, hh);
-	gui.screen_add(gui.new_button(screen.ww_h() + 15, screen.y() + 30, 80, 20, "Update head", function() {
-		name = name_field.value();
-		util.debug({"i":3,d:3.14,"l":[{v:[3,7,1],b:""}],o:{s:"t\"h''''ing"}});
-	}));
-	button_inc = gui.new_button(screen.ww_h() + 15, screen.y() + 60, 50, 20, "Add 1", function() {
-		number += iinc;
-		gui.message_send("Chat " + number);
-	});
-	gui.screen_add(button_inc);
-	gui.screen_add(gui.new_button(screen.ww_h() + 15, screen.y() + 90, 80, 40, "Send data", function() {
-		gui.message_send(util.format("/anduril_gui @s sybyline:testgui false {test:%s,playernames:[%s]}", number, name_field.value()));
-		item = util.new_item("minecraft:stick", number);
-	}));
-	gui.screen_add(gui.new_button(screen.x() + screen.w() - 10, screen.y(), 10, 10, "x", function() {
-		gui.gui_close();
-	}, function() {
-		gui.draw_tooltip("Close", mouseX, mouseY);
-	}));
-	name_field = gui.new_textfield(5, 5, 200, 20, "Vinyarion");
-	gui.screen_add(name_field);
-	slider_object = gui.new_slider(screen.ww() - 205, 5, 200, 20, "Slide - 0", 0.0, function(slider) {
-		slider.text("Slide - " + slider.value());
-	});
-	gui.screen_add(slider_object);
-	check_object = gui.new_checkbox(screen.ww_h() + 75, screen.y() + 60, 20, 20, "", true, function(box) {
-		if (box.value()) {
-			iinc = 1;
-			button_inc.text("Add 1");
-		} else {
-			iinc = -1;
-			button_inc.text("Sub 1");
-		}
-	});
-	gui.screen_add(check_object);
-	list = gui.new_list(screen.x() + 10, screen.y() + 30, 100, 100, 0, 0, 90, 45);
-	var dra = function(entry) {
-		gui.bind_resource(texture);
-		if (entry.contains(mouseX, mouseY)) {
-//			GL11.glColor4d(1.0, 1.0, 1.0, 1.0);
-		} else {
-//			GL11.glColor4d(0.7, 0.7, 0.7, 1.0);
-		}
-		var ii = entry.index() % 2;
-		if (ii == 0) {
-			gui.draw_blitStretch(entry.x(), entry.y(), entry.w(), entry.h(), 0, 0, 128, 256);
-		} else {
-			gui.draw_blitStretch(entry.x(), entry.y(), entry.w(), entry.h(), 128, 0, 128, 256);
-		}
-	};
-	var hovr = function(entry) {
-		gui.draw_tooltip("Index: " + entry.index(), mouseX, mouseY);
-	};
-	var clik = function(entry) {
-		var thingy = "n/a";
-		if (exists(data.test)) {
-			thingy = data.test;
-		}
-		gui.message_print("Click i:" + entry.index() + " d:" + thingy);
-		gui.gui_clickSound();
-		return true;
-	};
-	list.new_entry(dra, hovr, clik);
-	gui.screen_add(list);
+  var ww = 200;
+  var hh = 160;
+  screen.pos(screen.ww_h() - ww / 2, screen.wh_h() - hh / 2);
+  screen.size(ww, hh);
+  gui.screen_add(gui.new_button(screen.ww_h() + 15, screen.y() + 30, 80, 20, "Update head", function() {
+    name = name_field.value();
+    util.debug({"i":3,d:3.14,"l":[{v:[3,7,1],b:""}],o:{s:"t\"h''''ing"}});
+  }));
+  button_inc = gui.new_button(screen.ww_h() + 15, screen.y() + 60, 50, 20, "Add 1", function() {
+    number += iinc;
+    gui.message_send("Chat " + number);
+  });
+  gui.screen_add(button_inc);
+  gui.screen_add(gui.new_button(screen.ww_h() + 15, screen.y() + 90, 80, 40, "Send data", function() {
+    gui.message_send(util.format("/anduril_gui @s sybyline:testgui false {test:%s,playernames:[%s]}", number, name_field.value()));
+    item = util.new_item("minecraft:stick", number);
+  }));
+  gui.screen_add(gui.new_button(screen.x() + screen.w() - 10, screen.y(), 10, 10, "x", function() {
+    gui.gui_close();
+  }, function() {
+    gui.draw_tooltip("Close", mouseX, mouseY);
+  }));
+  name_field = gui.new_textfield(5, 5, 200, 20, "Vinyarion");
+  gui.screen_add(name_field);
+  slider_object = gui.new_slider(screen.ww() - 205, 5, 200, 20, "Slide - 0", 0.0, function(slider) {
+    slider.text("Slide - " + slider.value());
+  });
+  gui.screen_add(slider_object);
+  check_object = gui.new_checkbox(screen.ww_h() + 75, screen.y() + 60, 20, 20, "", true, function(box) {
+    if (box.value()) {
+      iinc = 1;
+      button_inc.text("Add 1");
+    } else {
+      iinc = -1;
+      button_inc.text("Sub 1");
+    }
+  });
+  gui.screen_add(check_object);
+  list = gui.new_list(screen.x() + 10, screen.y() + 30, 100, 100, 0, 0, 90, 45);
+  var dra = function(entry) {
+    gui.bind_resource(texture);
+    if (entry.contains(mouseX, mouseY)) {
+//      GL11.glColor4d(1.0, 1.0, 1.0, 1.0);
+    } else {
+//      GL11.glColor4d(0.7, 0.7, 0.7, 1.0);
+    }
+    var ii = entry.index() % 2;
+    if (ii == 0) {
+      gui.draw_blitStretch(entry.x(), entry.y(), entry.w(), entry.h(), 0, 0, 128, 256);
+    } else {
+      gui.draw_blitStretch(entry.x(), entry.y(), entry.w(), entry.h(), 128, 0, 128, 256);
+    }
+  };
+  var hovr = function(entry) {
+    gui.draw_tooltip("Index: " + entry.index(), mouseX, mouseY);
+  };
+  var clik = function(entry) {
+    var thingy = "n/a";
+    if (exists(data.test)) {
+      thingy = data.test;
+    }
+    gui.message_print("Click i:" + entry.index() + " d:" + thingy);
+    gui.gui_clickSound();
+    return true;
+  };
+  list.new_entry(dra, hovr, clik);
+  gui.screen_add(list);
 };
 update_data = function() {
-	util.log("Data: " + data);
-	if (exists(data.playernames)) {
-		util.debug_info(data.playernames);
-		data.playernames.forEach(function(playername) {
-			list.new_entry(function(entry) {
-				//draw
-				gui.draw_item(util.new_item(util.format("minecraft:player_head{SkullOwner:%s}", playername), number), entry.x(), entry.y(), true);
-				gui.draw_tooltip("Name: " + playername, mouseX, mouseY);
-			}, function(entry) {
-				//hover
-			}, function(entry) {
-				//click
-				name = playername;
-				return true;
-			});
-		});
-	}
+  util.log("Data: " + data);
+  if (exists(data.playernames)) {
+    util.debug_info(data.playernames);
+    data.playernames.forEach(function(playername) {
+      list.new_entry(function(entry) {
+        //draw
+        gui.draw_item(util.new_item(util.format("minecraft:player_head{SkullOwner:%s}", playername), number), entry.x(), entry.y(), true);
+        gui.draw_tooltip("Name: " + playername, mouseX, mouseY);
+      }, function(entry) {
+        //hover
+      }, function(entry) {
+        //click
+        name = playername;
+        return true;
+      });
+    });
+  }
 };
 render_pre = function() {
-	gui.draw_gradientBackground();
-	gui.draw_blankBackground();
+  gui.draw_gradientBackground();
+  gui.draw_blankBackground();
 };
 render = function() {
 };
 render_post = function() {
-	gui.draw_textCenter("Menu thing", screen.ww_h(), screen.y() + 5, -1);
-	gui.depth_push(1);
-	gui.depth_pushGL();
-	gui.draw_pointSmall(mouseX, mouseY, -1);
-	gui.depth_popGL();
-	gui.depth_pop();
-//	gui.bind_resource(texture);
-//	gui.draw_blitStretch(screen.x() - 100, screen.y(), 100, 100, 0, 0, 256, 256);
-//	gui.draw_item(head, mouseX - 32, mouseY - 32, true);
+  gui.draw_textCenter("Menu thing", screen.ww_h(), screen.y() + 5, -1);
+  gui.depth_push(1);
+  gui.depth_pushGL();
+  gui.draw_pointSmall(mouseX, mouseY, -1);
+  gui.depth_popGL();
+  gui.depth_pop();
+//  gui.bind_resource(texture);
+//  gui.draw_blitStretch(screen.x() - 100, screen.y(), 100, 100, 0, 0, 256, 256);
+//  gui.draw_item(head, mouseX - 32, mouseY - 32, true);
 };
 util.log("Gui is opened");
 ```
