@@ -8,8 +8,7 @@ The commands are in the `data/[your pack namespace]/anduril/commands` folder and
 There is a utility command, `/anduril_reload` which reloads all the server's resources.
 
 ## Writing a command
-The name of the file will
-There are several special global variables:
+The name of the file will be the name of the command. There are several special global variables:
 * `util` The utility object. (see [IScriptUtil](https://github.com/SybylineNetwork/Anduril/blob/master/src/main/java/sybyline/anduril/scripting/api/common/IScriptUtil.java))
 * `server` The server wrapper object. (see [IScriptServer](https://github.com/SybylineNetwork/Anduril/blob/master/src/main/java/sybyline/anduril/scripting/api/server/IScriptServer.java))
 * `cmd` The command wrapper object. (see [IScriptCommand](https://github.com/SybylineNetwork/Anduril/blob/master/src/main/java/sybyline/anduril/scripting/api/server/IScriptCommand.java))
