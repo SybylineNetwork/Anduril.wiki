@@ -12,8 +12,12 @@ There are several special global variables:
 * `server` The server wrapper object. (see [IScriptServer](https://github.com/SybylineNetwork/Anduril/blob/master/src/main/java/sybyline/anduril/scripting/api/server/IScriptServer.java))
 
 ## IScriptData
-Calling `server.persistant()` returns an [IScriptData](https://github.com/SybylineNetwork/Anduril/blob/master/src/main/java/sybyline/anduril/scripting/api/data/IScriptData.java) object. You can store primitives (numbers and strings) with the `getData` and `setData` methods, lists with the `newList`, `getList`, and `setList` methods, and structures with the `newObject`, `getObject`, and `setObject` methods.
+Calling `server.persistant()` returns an [IScriptData](https://github.com/SybylineNetwork/Anduril/blob/master/src/main/java/sybyline/anduril/scripting/api/data/IScriptData.java) object. You can store primitives (numbers and strings) with the `getData` and `setData` methods, lists with the `newList`, `getList`, and `setList` methods, and structures with the `newObject`, `getObject`, and `setObject` methods. Do not use this for storing player-specific data, you should use IScriptPlayer.data() for that, but you SHOULD store player's id (preferably UUID) in here for custom features.
 
+## IPermissionConfigure
+Calling `server.permissions()` returns an [IPermissionConfigure](https://github.com/SybylineNetwork/Anduril/blob/master/src/main/java/sybyline/anduril/scripting/api/data/IPermissionConfigure.java) object. This has all the methods you need to set up simple permissions. These must be created in the setup and do not persist after the server shuts down.
+
+## Temporary and Custom Data Structures
 Calling `server.ephemeral()` returns a JS object that you should use to store data structures that you intend for server-wide computation and can include functions.
 
 Here is an example:
