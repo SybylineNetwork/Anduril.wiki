@@ -15,4 +15,9 @@ This mod is intended to be an addon to the LOTR:Renewed mod and will provide an 
 ## Things we have planned
 * More events
 * Client keybinds
+* Custom tooltips
+* Custom item attributes/enchantments
+* Dual wielding
+* Entity model-specific attacks
+* Increasing the maximum build limit
 * Integration with other mods, please contact us!
