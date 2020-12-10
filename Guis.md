@@ -24,6 +24,7 @@ There are six functions that you can define to draw gui elements and update them
 There are three numerical variables bound on the render calls:
 * `mouseX` and `mouseY` The position of the cursor on the screen.
 * `partialTicks` The time of the current frame in-between ticks, e.g., `0.5` means halfway between frames.
+
 There is one global variable bound on the tick call:
 * `ticks` The number of ticks the player has existed.
 
