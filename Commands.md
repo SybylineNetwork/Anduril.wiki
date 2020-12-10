@@ -5,7 +5,7 @@ They are written in JS and are actually executed on the server. They are sandbox
 ## Files
 The commands are in the `data/[your pack namespace]/anduril/commands` folder and its subfolders. To create a command, create a new file with only lowercase Latin letters, the digits 0-9, and the . or _ characters in the name and with a `.js` file extension.
 
-There is a utility command, `/anduril_reload` which reloads all the server's resources.
+There is a vanilla command, `/reload` which reloads all the server's resources.
 
 ## Writing a command
 The name of the file will be the name of the command. There are several special global variables:
